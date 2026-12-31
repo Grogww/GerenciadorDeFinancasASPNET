@@ -15,6 +15,7 @@ var builder = WebApplication.CreateBuilder(args);
 var dbRelativePath = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("ConnectionString 'DefaultConnection' não configurada.");
 var dbFullPath = Path.Combine(builder.Environment.ContentRootPath, dbRelativePath);
+Directory.CreateDirectory(Path.GetDirectoryName(dbFullPath)!);
 var connectionString = $"Data Source={dbFullPath}";
 
 // Add services to the container.
