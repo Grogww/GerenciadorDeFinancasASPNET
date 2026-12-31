@@ -24,13 +24,11 @@ Requer o [SDK do .NET 10](https://dotnet.microsoft.com/download).
 ```bash
 git clone https://github.com/Grogww/GerenciadorDeFinancasASPNET.git
 cd GerenciadorDeFinancasASPNET
-mkdir -p data/db
+dotnet restore
 dotnet tool restore
 dotnet ef database update
 dotnet run
 ```
-
-No PowerShell, crie a pasta com `mkdir data/db`. Ela precisa existir antes da migration, porque o banco não é versionado.
 
 Depois, abra no navegador o endereço mostrado no terminal.
 
